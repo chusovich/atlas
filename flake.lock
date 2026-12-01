@@ -1,0 +1,49 @@
+{
+  "nodes": {
+    "nix-core": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795541096,
+        "narHash": "sha256-trtsEkAunPysPFkJKL3khoLwMShT9OoP7bkcuwGRA1Y=",
+        "owner": "chusovich",
+        "repo": "nix-core",
+        "rev": "b8294a0d54c5798f157969e400c5acfc22a7d370",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chusovich",
+        "ref": "v2026.11.0",
+        "repo": "nix-core",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796028001,
+        "narHash": "sha256-/X7iFdy7PggWEsU40olKGzacOjfmUk6ngVFkkN680aI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "9d9a7608b727c25404d24d8202b74c7207bf414f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.05-small",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nix-core": "nix-core",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

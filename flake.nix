@@ -18,9 +18,18 @@
         nix-core.nixosModules.common
         nix-core.nixosModules.prometheus-exporters
         nix-core.nixosModules.tailscale
-        nix-core.nixosModules.beszel-agent-native
+        nix-core.nixosModules.beszel-service-native
         ./configuration.nix
         ./hardware-configuration.nix
+
+        {
+          { config, lib, pkgs, ...}:
+          {
+            custom.prometheusExporters.interfaces = [ "br0" ];
+            custom.beszelAgent.interfaces = [ "br0" ];
+          }
+        };
+
       ];
     };
   };

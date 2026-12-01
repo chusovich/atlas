@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     nix-core = {
-      url = "github:chusovich/nix-core/v2026.11.0";
+      url = "github:chusovich/nix-core/v2026.12.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -15,10 +15,10 @@
         # nix-core modules imported explicitly: docker (and beszel-agent,
         # which requires it) are deliberately excluded so dockerd's global
         # FORWARD DROP policy doesn't break LAN->WAN forwarding.
-        nix-core.nixosModules.ai
         nix-core.nixosModules.common
         nix-core.nixosModules.prometheus-exporters
         nix-core.nixosModules.tailscale
+        nix-core.nixosModules.beszel-agent-native
         ./configuration.nix
         ./hardware-configuration.nix
       ];

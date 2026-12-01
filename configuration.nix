@@ -5,6 +5,7 @@
     [ 
       ./hardware-configuration.nix
       ./adguard.nix
+      ./tailscale-subnet-router.nix
     ];
 
   # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)

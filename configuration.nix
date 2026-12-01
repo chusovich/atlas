@@ -4,6 +4,7 @@
   imports =
     [ 
       ./hardware-configuration.nix
+      ./adguard.nix
     ];
 
   # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)
@@ -87,33 +88,6 @@
     firewallFilter = lib.mkForce null;
   };
 
-  services.dnsmasq = {
-    enable = true;
-    settings = {
-      interface = "end0";
-      bind-interfaces = true;
-      no-resolv = true;
-      domain-needed = true;
-      stop-dns-rebind = true;
-      bogus-priv = true;
-      server = [ "1.1.1.1" "9.9.9.9" ];
-      domain = "lan";
-      local = "/lan/";
-      expand-hosts = true;
-      dhcp-range = [ "192.168.10.100,192.168.10.200,24h" ];
-    };
-  };
-
-  # dnsmasq failed with "unknown interface end0" while a switch was restarting
-  # udev/networkd, then hit systemd's start limit and stayed down.
-  systemd.services.dnsmasq = {
-    after = [ "sys-subsystem-net-devices-end0.device" ];
-    wants = [ "sys-subsystem-net-devices-end0.device" ];
-    startLimitIntervalSec = 0;
-    serviceConfig.RestartSec = "5s";
-  };
-
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.05"; 
 
 }

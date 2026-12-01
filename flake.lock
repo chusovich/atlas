@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795541096,
-        "narHash": "sha256-trtsEkAunPysPFkJKL3khoLwMShT9OoP7bkcuwGRA1Y=",
+        "lastModified": 1796137228,
+        "narHash": "sha256-p06WFMY95tE7JIyAnfUou3U0zrmqhXWCMD9+tR1wZnQ=",
         "owner": "chusovich",
         "repo": "nix-core",
-        "rev": "b8294a0d54c5798f157969e400c5acfc22a7d370",
+        "rev": "cfdf2272bc246c5bb3ad516ab86be3ae424e5740",
         "type": "github"
       },
       "original": {
@@ -23,16 +23,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796028001,
-        "narHash": "sha256-/X7iFdy7PggWEsU40olKGzacOjfmUk6ngVFkkN680aI=",
+        "lastModified": 1796120664,
+        "narHash": "sha256-xeAxfCOUhBh+uFVebL65F4qoGCJi4Z6d45upDH2t+dk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9d9a7608b727c25404d24d8202b74c7207bf414f",
+        "rev": "b5d3ea6c1e32509e55bbdc01820891a07adc47a6",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05-small",
+        "ref": "nixos-unstable-small",
         "repo": "nixpkgs",
         "type": "github"
       }

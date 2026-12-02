@@ -77,6 +77,10 @@
   # Allow direct UDP connections to the tailnet instead of relaying via DERP.
   services.tailscale.openFirewall = true;
 
+  # Deploys run over Tailscale SSH, and restarting tailscaled mid-activation
+  # kills that session. The updated tailscaled takes effect on the next reboot.
+  systemd.services.tailscaled.restartIfChanged = false;
+
   # Opened on end0 above, not globally.
   services.prometheus.exporters.node = {
     openFirewall = lib.mkForce false;
@@ -98,6 +102,15 @@
       expand-hosts = true;
       dhcp-range = [ "192.168.10.100,192.168.10.200,24h" ];
     };
+  };
+
+  # dnsmasq failed with "unknown interface end0" while a switch was restarting
+  # udev/networkd, then hit systemd's start limit and stayed down.
+  systemd.services.dnsmasq = {
+    after = [ "sys-subsystem-net-devices-end0.device" ];
+    wants = [ "sys-subsystem-net-devices-end0.device" ];
+    startLimitIntervalSec = 0;
+    serviceConfig.RestartSec = "5s";
   };
 
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .

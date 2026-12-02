@@ -13,7 +13,7 @@
         {
           name = "admin";
           # bcrypt hash, e.g. from: htpasswd -nBC 10 admin
-          password = "CHANGE_ME";
+          password = "$2y$10$TiURd6e54giEbMeTEzcERegq5IV7dNAS1DMEMEcEHVECLKzKFzgwK";
         }
       ];
 

@@ -32,6 +32,10 @@
         ];
         # Plain-IP resolvers used only to look up the upstream hostnames above.
         bootstrap_dns = [ "1.1.1.1" "9.9.9.9" ];
+        # Validate DNSSEC signatures on upstream answers.
+        enable_dnssec = true;
+        # Response cache in bytes (32 MB). The default is 4 MB.
+        cache_size = 33554432;
       };
 
       dhcp = {
@@ -48,10 +52,15 @@
           lease_duration = 86400;
           # Before leasing an address, ping it and wait this long. No reply means it's free.
           icmp_timeout_msec = 1000;
+          # Fixed addresses for known devices. Use addresses outside the pool.
+          static_leases = [ ];
         };
         # IPv6 is not served. The LAN is IPv4-only.
         dhcpv6.enabled = false;
       };
+
+      # Query log kept for 48 hours. Limits SD card writes and disk use.
+      querylog.interval = "48h";
     };
   };
 

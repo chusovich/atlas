@@ -109,6 +109,13 @@
     firewallFilter = lib.mkForce null;
   };
 
+  # Hardware watchdog (bcm2835). systemd feeds /dev/watchdog while running, so a
+  # hung system resets itself. RebootWatchdogSec covers a stuck reboot or shutdown.
+  systemd.settings.Manager = {
+    RuntimeWatchdogSec = "30s";
+    RebootWatchdogSec = "3min";
+  };
+
   # The NixOS state version this machine was installed with. Set it once and
   # leave it alone when upgrading. It does not control the NixOS version.
   system.stateVersion = "26.05"; 

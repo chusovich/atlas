@@ -66,6 +66,12 @@ Traffic flow:
 - `root` and `admin` are trusted Nix users, so deploys can copy unsigned local builds.
 - Boots with extlinux, not GRUB or systemd-boot.
 
+### Hardware watchdog (`configuration.nix`)
+
+- **Runtime:** systemd feeds the bcm2835 hardware watchdog (`/dev/watchdog`) with a 30-second timeout (`RuntimeWatchdogSec`). If the router hangs, the hardware resets it.
+- **Reboot and shutdown:** `RebootWatchdogSec` is 3 minutes. If a reboot or shutdown stalls, the hardware resets the router after that timeout.
+- **Verify:** `ls -l /dev/watchdog`, `wdctl`, and `systemctl show -p RuntimeWatchdogUSec -p RebootWatchdogUSec`. If `/dev/watchdog` is missing, check that `bcm2835_wdt` loads. Add it with `boot.kernelModules` if needed.
+
 ### Pinned inputs (`flake.nix`)
 
 - `nixpkgs`: `nixos-unstable-small`.

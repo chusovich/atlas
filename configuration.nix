@@ -116,6 +116,10 @@
     RebootWatchdogSec = "3min";
   };
 
+  # Compressed in-memory swap (zram) with the NixOS defaults. Keeps memory
+  # pressure off the SD card. swapDevices stays empty, so there is no disk swap.
+  zramSwap.enable = true;
+
   # The NixOS state version this machine was installed with. Set it once and
   # leave it alone when upgrading. It does not control the NixOS version.
   system.stateVersion = "26.05"; 

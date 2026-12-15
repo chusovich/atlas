@@ -33,9 +33,10 @@
 
         ({ config, lib, pkgs, ... }:
         {
-          # Interfaces the exporter (9100) and Beszel (45876) firewall rules are
-          # scoped to. atlas has no br0 (its LAN is end0), so these match nothing.
-          custom.prometheusExporters.interfaces = [ "br0" ];
+          # Node exporter (9100) is scoped to the LAN. Beszel's rule still points at
+          # br0, which atlas doesn't have, so it matches nothing until nix-core can
+          # drop it (chusovich/nix-core#19).
+          custom.prometheusExporters.interfaces = [ "end0" ];
           custom.beszelAgent.interfaces = [ "br0" ];
         })
 

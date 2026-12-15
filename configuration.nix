@@ -75,11 +75,11 @@
     # Everything arriving over Tailscale is accepted, so SSH, the AdGuard UI,
     # and the exporter work over the tailnet without extra rules.
     trustedInterfaces = [ "tailscale0" ];
-    # LAN ports: 22 SSH, 53 DNS, 67 DHCP, 9100 node exporter. AdGuard's web UI
-    # (3000) is opened in adguard.nix.
+    # LAN ports: 22 SSH, 53 DNS, 67 DHCP. AdGuard's web UI (3000) is opened in
+    # adguard.nix. The node exporter (9100) is opened on end0 by nix-core (flake.nix).
     interfaces.end0 = {
       # SSH stays reachable on the LAN as a fallback path if Tailscale is down.
-      allowedTCPPorts = [ 22 53 9100 ];
+      allowedTCPPorts = [ 22 53 ];
       allowedUDPPorts = [ 53 67 ];
     };
     # Forwarded packets are dropped unless a rule allows them. NAT allows LAN -> WAN,
@@ -108,6 +108,17 @@
     openFirewall = lib.mkForce false;
     firewallFilter = lib.mkForce null;
   };
+
+  # Hardware watchdog (bcm2835). systemd feeds /dev/watchdog while running, so a
+  # hung system resets itself. RebootWatchdogSec covers a stuck reboot or shutdown.
+  systemd.settings.Manager = {
+    RuntimeWatchdogSec = "30s";
+    RebootWatchdogSec = "3min";
+  };
+
+  # Compressed in-memory swap (zram) with the NixOS defaults. Keeps memory
+  # pressure off the SD card. swapDevices stays empty, so there is no disk swap.
+  zramSwap.enable = true;
 
   # The NixOS state version this machine was installed with. Set it once and
   # leave it alone when upgrading. It does not control the NixOS version.

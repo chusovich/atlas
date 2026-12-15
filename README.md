@@ -95,8 +95,8 @@ Secrets are not stored in this repo. Create these root-only files on atlas befor
 ## Notes
 
 - **LAN devices can't start connections to the tailnet.** The forward rule allows only tailnet → LAN. Replies to connections that tailnet clients started still work.
-- **`br0` doesn't exist on atlas.** `flake.nix` scopes the exporter and Beszel firewall rules to `br0`, so those rules match nothing. Port 9100 is still open on `end0` and reachable over the tailnet through `tailscale0`. Remove those two lines or point them at an interface that exists.
-- **Beszel probably doesn't need an inbound port.** The agent runs with `DISABLE_SSH=true` and connects out to the hub over WebSocket, so the 45876 rule from nix-core looks unnecessary.
+- **The Beszel firewall rule matches nothing.** `flake.nix` scopes nix-core's Beszel rule (45876) to `br0`, which atlas doesn't have, so the rule is inactive. Leave it until nix-core can drop the rule ([chusovich/nix-core#19](https://github.com/chusovich/nix-core/issues/19)). Don't remove the `br0` line first, because an empty list opens 45876 on every interface.
+- **Beszel doesn't need an inbound port.** The agent connects out to the hub, `jason`, over the tailnet, so the 45876 rule is unnecessary.
 - **The `admin` account may still have its default password.** nix-core's `common` module creates `admin` with `initialPassword = "password"`, and OpenSSH allows password logins by default. If the password hasn't been changed on the host, run `passwd admin` on atlas. Then add SSH keys for `admin` and set `services.openssh.settings.PasswordAuthentication = false;`.
 - **The generation limit from nix-core doesn't apply.** nix-core sets a 10-generation limit for systemd-boot. atlas uses extlinux, which keeps 20 generations by default.
 - **Build flags.** `switch` and `test` disable build sandboxing and syscall filtering. The repo doesn't say why. See the comments in `justfile`.
